@@ -40,7 +40,7 @@ for ($i = 0; $i -lt $sequence.Count; $i++) {
             }
         }
         $binary = if ($IsWindows) { 'copilotd.exe' } else { 'copilotd' }
-        $binaryPath = Join-Path $sampleRoot "src/copilotd/bin/Release/net10.0/$RuntimeIdentifier/publish/$binary"
+        $binaryPath = Join-Path $sampleRoot "artifacts/publish/copilotd/release_$RuntimeIdentifier/$binary"
         if (-not (Test-Path $binaryPath)) { throw "Missing NativeAOT output: $binaryPath" }
         & $binaryPath --help *> (Join-Path $resultsRoot "$i-$mode-help.log")
         if ($LASTEXITCODE -ne 0) { throw 'NativeAOT smoke check failed' }
