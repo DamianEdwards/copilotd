@@ -5,7 +5,7 @@ $sourceRoot = (Get-Location).Path
 $resultsRoot = Join-Path $sourceRoot 'benchmark-results'
 New-Item -ItemType Directory -Path $resultsRoot | Out-Null
 $samples = @()
-$sequence = @('normal', 'mt', 'mt', 'normal', 'normal', 'mt', 'mt', 'normal')
+$sequence = @('mt', 'normal', 'normal', 'mt', 'mt', 'normal', 'normal', 'mt')
 
 for ($i = 0; $i -lt $sequence.Count; $i++) {
     $mode = $sequence[$i]
